@@ -2,28 +2,47 @@
 
 set -eu
 
-ARCH=$(uname -m)
-
 echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
-# pacman -Syu --noconfirm PACKAGESHERE
+pacman -Syu --noconfirm \
+	breeze                  \
+	breeze-icons            \
+	exiv2                   \
+	ffmpegthumbs            \
+	kcolorscheme            \
+	kconfig                 \
+	kcoreaddons             \
+	kcrash                  \
+	kdbusaddons             \
+	kdeclarative            \
+	kfilemetadata           \
+	kguiaddons              \
+	ki18n                   \
+	kiconthemes             \
+	kimageformats           \
+	kio                     \
+	kio-extras              \
+	kirigami                \
+	kirigami-addons         \
+	kirigami-app-components \
+	knotifications          \
+	koko                    \
+	kquickimageeditor       \
+	kstatusnotifieritem     \
+	ksvg                    \
+	kvantum                 \
+	kwindowsystem           \
+	lxqt-qtplugin           \
+	purpose                 \
+	qqc2-desktop-style      \
+	qt6ct                   \
+	qt6-declarative         \
+	qt6-imageformats        \
+	qt6-multimedia          \
+	qt6-multimedia-ffmpeg   \
+	qt6-positioning         \
+	qt6-svg
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
-get-debloated-pkgs --add-common --prefer-nano
-
-# Comment this out if you need an AUR package
-#make-aur-package PACKAGENAME
-
-# If the application needs to be manually built that has to be done down here
-
-# if you also have to make nightly releases check for DEVEL_RELEASE = 1
-#
-# if [ "${DEVEL_RELEASE-}" = 1 ]; then
-# 	nightly build steps
-# else
-# 	regular build steps
-# fi
-
-# Note that when building manually, you want to output the version of the
-# application to a ~/version file and remove VERSION from make-appimage.sh
+get-debloated-pkgs --add-common --prefer-nano kiconthemes-mini
